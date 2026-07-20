@@ -1,0 +1,63 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+// Index shell only — see docs/landing-page-plan.md Scope 2 in prompter-pwa.
+// Individual article pages, CMS, RSS, and category filtering are explicitly
+// deferred; links below point at /blog/[slug] even though that route
+// doesn't resolve yet, on purpose.
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+
+// timeZone: 'UTC' matters here — frontmatter dates like `2026-07-20` parse
+// as UTC midnight, and formatting in the viewer's local zone can roll the
+// displayed date back a day west of UTC. Format in UTC so the calendar date
+// always matches what's written in the post file.
+const dateFmt = new Intl.DateTimeFormat('en-US', {
+  month: 'long',
+  day: 'numeric',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+---
+
+<Layout
+  title="Blog — TalkShot"
+  description="Notes on filming yourself, writing scripts that sound like you, and everything else that makes a talking-head video work."
+>
+  <section class="px-4 pb-20 pt-32 sm:px-6 sm:pt-40">
+    <div class="mx-auto max-w-3xl text-center">
+      <h1 class="font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+        The blog
+      </h1>
+      <p class="mx-auto mt-4 max-w-xl text-muted">
+        Short, practical notes on filming yourself and writing scripts that
+        sound like you, not a script.
+      </p>
+    </div>
+
+    <div class="mx-auto mt-14 grid max-w-5xl grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        posts.map((post) => (
+          <a href={`/blog/${post.id}`} class="atmosphere-surface group block rounded-2xl p-6 transition-transform active:scale-[0.98]">
+            {post.data.category && (
+              <span class="atmosphere-chip inline-block rounded-full px-3 py-1 text-xs text-muted">
+                {post.data.category}
+              </span>
+            )}
+            <h2 class="font-display mt-4 text-lg font-bold text-white transition-colors group-hover:text-[var(--brand-from)]">
+              {post.data.title}
+            </h2>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{post.data.excerpt}</p>
+            <p class="mt-4 text-xs text-muted">{dateFmt.format(post.data.date)}</p>
+          </a>
+        ))
+      }
+    </div>
+
+    {posts.length === 0 && (
+      <p class="mt-14 text-center text-muted">More posts soon.</p>
+    )}
+  </section>
+</Layout>

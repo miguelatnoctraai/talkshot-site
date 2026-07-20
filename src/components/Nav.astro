@@ -1,0 +1,52 @@
+---
+---
+
+<header
+  id="site-nav"
+  class="fixed inset-x-0 top-0 z-50 border-b border-transparent transition-colors duration-200"
+>
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
+    <a href="/" class="font-display flex items-center gap-2 text-lg font-extrabold text-white">
+      <span
+        class="inline-block h-2.5 w-2.5 rounded-full"
+        style="background: linear-gradient(135deg, var(--brand-from), var(--brand-to));"
+      ></span>
+      TalkShot
+    </a>
+
+    <nav class="hidden items-center gap-6 text-sm text-muted sm:flex">
+      <a href="/#how-it-works" class="transition-colors hover:text-white">How it works</a>
+      <a href="/blog" class="transition-colors hover:text-white">Blog</a>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a href="https://app.talkshot.app" class="hidden text-sm text-muted transition-colors hover:text-white sm:inline">
+        Sign in
+      </a>
+      <a
+        href="https://app.talkshot.app"
+        class="btn-primary rounded-full px-4 py-2.5 text-sm font-semibold active:scale-95"
+      >
+        Open the app
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  // Nav starts transparent over the hero, gains the atmosphere-surface
+  // treatment (border + fill) once the page scrolls past the hero glow.
+  const nav = document.getElementById('site-nav');
+  if (nav) {
+    const onScroll = () => {
+      if (window.scrollY > 24) {
+        nav.classList.add('atmosphere-surface');
+        nav.style.borderTopWidth = '0';
+      } else {
+        nav.classList.remove('atmosphere-surface');
+      }
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+</script>

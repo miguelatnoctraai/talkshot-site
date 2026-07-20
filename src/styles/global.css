@@ -1,0 +1,130 @@
+@import 'tailwindcss';
+
+/* Display typeface — Bricolage Grotesque, ported verbatim from the app
+   (prompter-pwa/src/index.css) so the brand doesn't drift between the two
+   codebases. Same two weights, same self-hosted files. */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('/fonts/BricolageGrotesque-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('/fonts/BricolageGrotesque-ExtraBold.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Atmosphere tokens — ported verbatim from the app. This is the single
+     source of truth for both codebases; if these change, update both. */
+  --bg-base: #0c0a09;
+  --bg-top: #1a1411;
+  --surface: #1a1614;
+  --surface-top: #221c19;
+  --border-warm: rgba(255, 235, 210, 0.10);
+  --text-muted: #9a9a9a;
+  --text-body: #d6d3d1;
+
+  --brand-from: #fbbf24;
+  --brand-to: #f97316;
+  --brand-glow: rgba(251, 191, 36, 0.10);
+
+  --btn-primary-bg: #fbbf24;
+  --btn-primary-bg-hover: #f59e0b;
+  --btn-primary-bg-active: #d97706;
+  --btn-primary-text: #0c0a09;
+}
+
+html {
+  background: var(--bg-base);
+}
+
+body {
+  margin: 0;
+  color: var(--text-body);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Page atmosphere — same recipe as the app, sized for a full marketing page
+   rather than one screen: the glow is anchored behind the hero instead of
+   repeating per-section. */
+.atmosphere-page {
+  background-color: var(--bg-base);
+  background-image:
+    radial-gradient(120% 60% at 50% 0%, var(--brand-glow) 0%, transparent 55%),
+    linear-gradient(180deg, var(--bg-top) 0%, var(--bg-base) 30%);
+  background-repeat: no-repeat;
+}
+
+/* Elevated surface — ported verbatim. Feature cards, blog cards, the nav on
+   scroll. */
+.atmosphere-surface {
+  background-color: var(--surface);
+  background-image: linear-gradient(180deg, var(--surface-top) 0%, var(--surface) 60%);
+  border: 1px solid var(--border-warm);
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.04) inset,
+    0 8px 24px -8px rgba(0, 0, 0, 0.6);
+}
+
+.atmosphere-chip {
+  background-color: #221c19;
+  border: 1px solid var(--border-warm);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+/* Primary action — amber fill, near-black text. Reference values (pill
+   shape, no shadow decoration) come from interviewcoder.co's computed
+   styles; the fill color is the app's own amber-400, not a new brand color. */
+.btn-primary {
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  transition: background-color 120ms ease-out, transform 120ms ease-out;
+}
+.btn-primary:hover {
+  background-color: var(--btn-primary-bg-hover);
+}
+.btn-primary:active {
+  background-color: var(--btn-primary-bg-active);
+  transform: scale(0.97);
+}
+
+.btn-secondary {
+  background-color: var(--surface);
+  border: 1px solid var(--border-warm);
+  color: var(--text-body);
+  transition: background-color 120ms ease-out, transform 120ms ease-out;
+}
+.btn-secondary:hover {
+  background-color: var(--surface-top);
+}
+.btn-secondary:active {
+  transform: scale(0.97);
+}
+
+.font-display {
+  font-family: 'Bricolage Grotesque', ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  font-feature-settings: 'ss01' on, 'kern' on;
+  letter-spacing: -0.02em;
+}
+
+/* Reduced motion: this page's decorative motion (nav backdrop transition,
+   card hover lift) is minor and safe to leave running, but honor the
+   preference for anything that could read as parallax/attention-grabbing
+   if added later. */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}
