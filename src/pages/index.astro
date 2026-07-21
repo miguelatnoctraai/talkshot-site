@@ -1,6 +1,29 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
+const steps = [
+  {
+    n: '01',
+    title: 'Write',
+    body: 'Type or paste your script. Split it into a hook and a body if you want — most people do.',
+  },
+  {
+    n: '02',
+    title: 'Score',
+    body: 'Get an AI read on hook, clarity, pacing, and CTA — plus a rewritten opening line if yours needs one.',
+  },
+  {
+    n: '03',
+    title: 'Film',
+    body: 'Your script scrolls at eye level while you record, broken into natural cue cards so you read like you talk.',
+  },
+  {
+    n: '04',
+    title: 'Share',
+    body: 'Review the take, retake if it needs it, then share straight to your camera roll.',
+  },
+];
+
 const features = [
   {
     title: 'Eye-level teleprompter',
@@ -17,6 +40,48 @@ const features = [
   {
     title: 'Synced everywhere',
     body: 'Sign in once and every script follows you — write on your laptop, film on your phone.',
+  },
+  {
+    title: 'One-thumb filming',
+    body: 'Record sits front and center with everything else — flip camera, adjust text, reset — one tap away, built for filming solo.',
+  },
+  {
+    title: 'Installs like an app',
+    body: "No app store. Open TalkShot in your browser, add it to your home screen, and it works like it's native — even offline.",
+  },
+];
+
+const useCases = [
+  'TikToks',
+  'Instagram Reels',
+  'YouTube Shorts',
+  'LinkedIn videos',
+  'Course & tutorial videos',
+  'Testimonials',
+  'Work updates',
+  'Video podcasts',
+];
+
+const faqs = [
+  {
+    q: 'Is TalkShot free?',
+    a: 'Yes. Filming, the teleprompter, and AI script scoring are all free to use right now.',
+  },
+  {
+    q: 'Do I need an account?',
+    a: "No — you can write and film without signing in. Create an account only if you want your scripts to follow you across devices.",
+  },
+  {
+    q: 'Where are my scripts stored?',
+    a: "On your device by default. If you sign in, they're also backed up to the cloud and kept in sync everywhere you use TalkShot.",
+  },
+  {
+    q: 'Does it work on iPhone?',
+    a: "Yes — TalkShot is a web app. Open it in Safari, add it to your home screen, and it behaves like an installed app from there. No App Store required.",
+  },
+  {
+    q: 'Can I use it offline?',
+    a: 'The teleprompter and camera work offline once you’ve opened TalkShot before. Script scoring and cloud sync need a connection.',
   },
 ];
 ---
@@ -63,19 +128,48 @@ const features = [
     </div>
   </section>
 
-  <!-- Feature grid -->
+  <!-- How it works: 4 steps -->
   <section id="how-it-works" class="px-4 py-20 sm:px-6">
     <div class="mx-auto max-w-6xl">
       <div class="mx-auto max-w-xl text-center">
         <h2 class="font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
           How it works
         </h2>
+        <p class="mt-3 text-muted">Four steps, start to posted.</p>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          steps.map((s) => (
+            <div class="atmosphere-surface rounded-2xl p-6">
+              <p
+                class="font-display text-3xl font-extrabold"
+                style="background: linear-gradient(135deg, var(--brand-from), var(--brand-to)); -webkit-background-clip: text; background-clip: text; color: transparent;"
+              >
+                {s.n}
+              </p>
+              <h3 class="font-display mt-3 text-lg font-bold text-white">{s.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted">{s.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature grid: what's inside -->
+  <section class="px-4 py-20 sm:px-6">
+    <div class="mx-auto max-w-6xl">
+      <div class="mx-auto max-w-xl text-center">
+        <h2 class="font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+          What's inside
+        </h2>
         <p class="mt-3 text-muted">
           Everything below is in the app today — nothing here is a roadmap item.
         </p>
       </div>
 
-      <div class="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div class="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {
           features.map((f) => (
             <div class="atmosphere-surface rounded-2xl p-6">
@@ -88,6 +182,56 @@ const features = [
               <h3 class="font-display text-lg font-bold text-white">{f.title}</h3>
               <p class="mt-2 text-sm leading-relaxed text-muted">{f.body}</p>
             </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Use cases -->
+  <section class="px-4 py-20 sm:px-6">
+    <div class="mx-auto max-w-4xl text-center">
+      <h2 class="font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+        Built for anything you say to a camera
+      </h2>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        {
+          useCases.map((u) => (
+            <span class="atmosphere-chip rounded-full px-4 py-2 text-sm text-muted">{u}</span>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Founder note -->
+  <section class="px-4 py-20 sm:px-6">
+    <div class="atmosphere-surface mx-auto max-w-2xl rounded-3xl p-8 text-center sm:p-12">
+      <p class="font-display text-xl leading-relaxed text-white sm:text-2xl">
+        "I kept losing my train of thought halfway through a video, and every
+        teleprompter I tried put the words somewhere that made me look like I
+        was reading. TalkShot is the one that doesn't."
+      </p>
+      <p class="mt-4 text-sm text-muted">— why TalkShot exists</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="px-4 py-20 sm:px-6">
+    <div class="mx-auto max-w-2xl">
+      <h2 class="font-display text-center text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+        Questions
+      </h2>
+      <div class="mt-10 space-y-3">
+        {
+          faqs.map((f) => (
+            <details class="atmosphere-surface group rounded-2xl p-5 open:pb-5">
+              <summary class="flex cursor-pointer list-none items-center justify-between font-semibold text-white">
+                {f.q}
+                <span class="ml-4 text-muted transition-transform group-open:rotate-45">+</span>
+              </summary>
+              <p class="mt-3 text-sm leading-relaxed text-muted">{f.a}</p>
+            </details>
           ))
         }
       </div>
